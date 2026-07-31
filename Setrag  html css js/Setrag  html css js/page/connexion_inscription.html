@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Setrag|connexion/inscription</title>
+    <link rel="shortcut icon" href="../image/setrag-logo.png" />
+    <link rel="stylesheet" href="style1.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="../image/logo setrag.png" alt="Logo" class="logo-img" />
+        <a href="connexion_inscription.html">
+          <span><strong>Setrag</strong></span
+          >|<strong>Bienvenue</strong></a
+        >
+      </div>
+      <p class="social-text">Suivez nous sur</p>
+      <div class="social-media">
+        <a href="https://www.facebook.com" target="_blank" class="social-icon">
+          <img
+            src="../icon/facebook (1).png"
+            alt="Facebook Icon"
+            style="width: 30px; height: 30px"
+          />
+        </a>
+        <a href="https://www.intagram.com" target="_blank" class="social-icon">
+          <img
+            src="../icon/instagram.png"
+            alt="Instagram Icon"
+            style="width: 30px; height: 30px"
+          />
+        </a>
+        <a href="https://www.youtube.com" target="_blank" class="social-icon">
+          <img
+            src="../icon/youtube.png"
+            alt="Youtube Icon"
+            style="width: 30px; height: 30px"
+          />
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" class="social-icon">
+          <img
+            src="../icon/linkedin.png"
+            alt="Linkedin Icon"
+            style="width: 30px; height: 30px"
+          />
+        </a>
+      </div>
+      <div class="nav-menu-btn">
+        <i class="bx bx-menu" onclick="myMenuFunction()"></i>
+      </div>
+    </header>
+
+    <section id="home">
+      <div class="form-box">
+        <div class="login-container" id="Connexion">
+          <h1>Connexion</h1>
+          <div class="input-box">
+            <input type="text" class="input-field" placeholder="Email" />
+            <i class="bx bx-user"></i>
+          </div>
+          <div class="input-box">
+            <input type="password" class="input-field" placeholder="Password" />
+            <i class="bx bx-lock-alt"></i>
+          </div>
+          <div class="input-box">
+            <input type="submit" class="submit" value="Connexion" />
+          </div>
+          <div class="two-col">
+            <div class="one">
+              <input type="checkbox" id="login-check" />
+              <label for="login-check">Se Souvenir De Moi</label>
+            </div>
+            <div class="two">
+              <label><a href="#">Mot de passe oublié?</a></label>
+            </div>
+          </div>
+          <div class="top">
+            <span
+              >Je n'ai pas de compte<a href="#register" onclick="Inscription()"
+                ><strong>Inscription</strong></a
+              ></span
+            >
+          </div>
+        </div>
+        <div class="register-container" id="Inscription">
+          <h1>Inscription</h1>
+          <div class="two-forms">
+            <div class="input-box">
+              <input type="text" class="input-field" placeholder="Firstname" />
+              <i class="bx bx-user"></i>
+            </div>
+            <div class="input-box">
+              <input type="text" class="input-field" placeholder="Lastname" />
+              <i class="bx bx-user"></i>
+            </div>
+          </div>
+          <div class="input-box">
+            <input type="text" class="input-field" placeholder="Email" />
+            <i class="bx bx-envelope"></i>
+          </div>
+          <div class="input-box">
+            <input type="password" class="input-field" placeholder="Password" />
+            <i class="bx bx-lock-alt"></i>
+          </div>
+          <div class="input-box">
+            <input
+              type="password"
+              class="input-field"
+              placeholder="confirm password"
+            />
+            <i class="bx bx-lock-alt"></i>
+          </div>
+          <div class="input-box">
+            <input type="submit" class="submit" value="Inscription" />
+          </div>
+          <div class="two-col">
+            <div class="one">
+              <input type="checkbox" id="register-check" />
+              <label for="register-check">Se Souvenir De Moi</label>
+            </div>
+            <div class="two">
+              <label><a href="#">Terms & conditions</a></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Réalisé par <span>Dorian | Marvyn</span> | Tous les droits sont
+        réservés.
+      </p>
+    </footer>
+
+    <script>
+      // Variables pour les éléments de connexion et d'inscription
+      var a = document.getElementById("loginBtn");
+      var b = document.getElementById("registerBtn");
+      var x = document.getElementById("Connexion");
+      var y = document.getElementById("Inscription");
+
+      // Fonction pour afficher la section de connexion
+      function Connexion() {
+        x.style.left = "4px";
+        y.style.right = "-520px";
+        a.className += " white-btn";
+        b.className = "btn";
+        x.style.opacity = 1;
+        y.style.opacity = 0;
+      }
+
+      // Fonction pour afficher la section d'inscription
+      function Inscription() {
+        x.style.left = "-510px";
+        y.style.right = "5px";
+        a.className = "btn";
+        b.className += " white-btn";
+        x.style.opacity = 0;
+        y.style.opacity = 1;
+      }
+
+      // Écouteur pour le bouton d'inscription
+      document.querySelector(".register-container .submit").onclick =
+        function () {
+          let firstName = document
+            .querySelector('.register-container input[placeholder="Firstname"]')
+            .value.trim();
+          let lastName = document
+            .querySelector('.register-container input[placeholder="Lastname"]')
+            .value.trim();
+          let email = document
+            .querySelector('.register-container input[placeholder="Email"]')
+            .value.trim();
+          let password = document
+            .querySelector('.register-container input[placeholder="Password"]')
+            .value.trim();
+          let confirmPassword = document
+            .querySelector(
+              '.register-container input[placeholder="confirm password"]'
+            )
+            .value.trim();
+
+          // Vérification des champs
+          if (
+            firstName === "" ||
+            lastName === "" ||
+            email === "" ||
+            password === ""
+          ) {
+            alert("Veuillez remplir tous les champs.");
+            return;
+          }
+          if (/\d/.test(firstName) || /\d/.test(lastName)) {
+            alert("Le prénom et le nom ne doivent pas contenir de chiffres.");
+            return;
+          }
+          if (!email.includes("@")) {
+            alert("L'email doit contenir '@'.");
+            return;
+          }
+          if (password.length < 8) {
+            alert("Le mot de passe doit contenir au moins 8 caractères.");
+            return;
+          }
+          if (password !== confirmPassword) {
+            alert("Les mots de passe ne correspondent pas.");
+            return;
+          }
+
+          // Stockage des informations de l'utilisateur
+          localStorage.setItem("email", email);
+          localStorage.setItem("password", password);
+
+          alert("Inscription réussie!");
+          Connexion(); // Rediriger vers la section connexion
+        };
+
+      // Écouteur pour le bouton de connexion
+      document.querySelector(".login-container .submit").onclick = function () {
+        let email = document
+          .querySelector('.login-container input[placeholder="Email"]')
+          .value.trim();
+        let password = document
+          .querySelector('.login-container input[placeholder="Password"]')
+          .value.trim();
+
+        // Vérification des champs
+        if (email === "" || password === "") {
+          alert("Veuillez remplir tous les champs.");
+          return;
+        }
+
+        // Validation des informations avec les données stockées
+        if (
+          email === localStorage.getItem("email") &&
+          password === localStorage.getItem("password")
+        ) {
+          alert("Connexion réussie!");
+          window.location.href = "Page_Principale.html"; // Redirection vers la page principale
+        } else {
+          alert("Email ou mot de passe incorrect.");
+        }
+      };
+    </script>
+  </body>
+</html>

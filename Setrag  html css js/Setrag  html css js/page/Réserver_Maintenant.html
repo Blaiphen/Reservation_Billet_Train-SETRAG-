@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Réservation de billet de train</title>
+    <link rel="shortcut icon" href="../image/setrag-logo.png" />
+    <link rel="stylesheet" href="style2.css" />
+    <style>
+      /* Style pour griser l'option "Sélectionnez" */
+      option[value="0"] {
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>RÉSERVEZ UN BILLET DE TRAIN</h1>
+
+      <form class="reservation-form">
+        <div class="form-group">
+          <label for="email">Email :</label>
+          <input type="email" id="email" name="email" required />
+          <label for="phone">Numéro de téléphone :</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            required
+            pattern="^\d{9}$"
+          />
+          <label for="nip">Numéro d'Identification Personnel (NIP) :</label>
+          <input type="tel" id="nip" name="nip" required pattern="\d+" />
+        </div>
+
+        <div class="form-group">
+          <label>Voyage :</label>
+          <input
+            type="radio"
+            name="voyage"
+            value="aller-simple"
+            checked
+            onclick="toggleRetour(false)"
+          />
+          Aller simple
+          <input
+            type="radio"
+            name="voyage"
+            value="aller-retour"
+            onclick="toggleRetour(true)"
+          />
+          Aller-retour
+        </div>
+        <div class="form-group">
+          <label>Votre confort :</label>
+          <input type="radio" name="comfort" value="1ere classe" checked /> 1ère
+          classe <input type="radio" name="comfort" value="2eme classe" /> 2ème
+          classe
+        </div>
+        <div class="form-group">
+          <label for="aller-le">Aller le :</label>
+          <input type="date" id="aller-le" name="aller-le" required />
+          <input type="time" id="aller-time" name="aller-time" value="" />
+        </div>
+        <div class="form-group">
+          <label for="retour-le">Retour le :</label>
+          <input type="date" id="retour-le" name="retour-le" disabled />
+          <input
+            type="time"
+            id="retour-time"
+            name="retour-time"
+            value=""
+            disabled
+          />
+        </div>
+        <div class="form-group">
+          <label for="depart">Départ :</label>
+          <select name="depart" id="depart" onchange="updateArrivalOptions()">
+            <option value="0" disabled selected>Selectionnez</option>
+            <option value="Owendo">Owendo</option>
+            <option value="Djole">Djole</option>
+            <option value="Lope">Lope</option>
+            <option value="Mwanda">Mwanda</option>
+            <option value="Franceville">Franceville</option>
+            <option value="Booue">Booue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="arrivee">Arrivée :</label>
+          <select name="arrivee" id="arrivee" onchange="calculatePrice()">
+            <option value="0" disabled selected>Selectionnez</option>
+            <option value="Owendo">Owendo</option>
+            <option value="Djole">Djole</option>
+            <option value="Lope">Lope</option>
+            <option value="Mwanda">Mwanda</option>
+            <option value="Franceville">Franceville</option>
+            <option value="Booue">Booue</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="passengers">Nombre de passagers :</label>
+          <select name="passengers" id="passengers" onchange="calculatePrice()">
+            <option value="0" disabled selected>Selectionnez</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="Prix_Transport">Prix Transport :</label>
+          <input
+            type="text"
+            name="Prix_Transport"
+            id="Prix_Transport"
+            readonly
+          />
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="reserve-btn">Réserver</button>
+          <button type="button" class="cancel-btn" onclick="resetForm()">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+    <script>
+      const basePriceFirstClass = 30000;
+      const basePriceSecondClass = 10000;
+
+      function updateArrivalOptions() {
+        const depart = document.getElementById("depart").value;
+        const arrivee = document.getElementById("arrivee");
+
+        for (let i = 0; i < arrivee.options.length; i++) {
+          arrivee.options[i].disabled = arrivee.options[i].value === depart;
+        }
+
+        calculatePrice();
+      }
+
+      function calculatePrice() {
+        const passengers =
+          parseInt(document.getElementById("passengers").value) || 0;
+        const voyageType = document.querySelector(
+          'input[name="voyage"]:checked'
+        ).value;
+        const comfort = document.querySelector(
+          'input[name="comfort"]:checked'
+        ).value;
+        const ticketPrice =
+          comfort === "1ere classe"
+            ? basePriceFirstClass
+            : basePriceSecondClass;
+        let price = ticketPrice * passengers;
+        
+        price *= passengers;
+
+        if (voyageType === "aller-retour") {
+          price *= 2;
+        }
+
+        document.getElementById("Prix_Transport").value = price
+          ? price + " FCFA"
+          : "";
+      }
+
+      document.querySelectorAll('input[name="comfort"]').forEach((element) => {
+        element.addEventListener("change", calculatePrice);
+      });
+    </script>
+    <script>
+      function toggleRetour(isRetour) {
+        document.getElementById("retour-le").disabled = !isRetour;
+        document.getElementById("retour-time").disabled = !isRetour;
+      }
+
+      function validateForm() {
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const nip = document.getElementById("nip").value;
+        const allerLe = document.getElementById("aller-le").value;
+        const depart = document.getElementById("depart").value;
+        const arrivee = document.getElementById("arrivee").value;
+        const passengers = document.getElementById("passengers").value;
+        const Prix_Transport = document.getElementById("Prix_Transport").value;
+
+        if (
+          !email ||
+          !phone ||
+          !nip ||
+          !allerLe ||
+          depart === "0" ||
+          arrivee === "0" ||
+          passengers === "0"
+        ) {
+          alert("Veuillez remplir tous les champs obligatoires.");
+          return false;
+        }
+        if (!email.includes("@")) {
+          alert('Veuillez entrer un email valide avec un "@"');
+          return false;
+        }
+        const phonePattern = /^\d{9}$/;
+        if (!phonePattern.test(phone)) {
+          alert("Le numéro de téléphone doit contenir exactement 9 chiffres.");
+          return false;
+        }
+        if (isNaN(nip)) {
+          alert("Le NIP ne doit contenir que des chiffres.");
+          return false;
+        }
+        return true;
+      }
+
+      document
+        .querySelector(".reserve-btn")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+          if (validateForm()) {
+            saveFormData();
+            alert("Réservation réussie");
+            window.location.href = "Page_Principale.html";
+          }
+        });
+
+      function resetForm() {
+        document.querySelector(".reservation-form").reset();
+        toggleRetour(false);
+        alert("Formulaire réinitialisé");
+      }
+    </script>
+    <footer>
+      <p>
+        Réalisé par <span>Dorian | Marvyn</span> | Tous les droits sont
+        réservés.
+      </p>
+    </footer>
+    <script>
+      function saveFormData() {
+        const formData = {
+          email: document.getElementById("email").value,
+          phone: document.getElementById("phone").value,
+          nip: document.getElementById("nip").value,
+          voyage: document.querySelector('input[name="voyage"]:checked').value,
+          comfort: document.querySelector('input[name="comfort"]:checked')
+            .value,
+          allerLe: document.getElementById("aller-le").value,
+          allerTime: document.getElementById("aller-time").value,
+          retourLe: document.getElementById("retour-le").value,
+          retourTime: document.getElementById("retour-time").value,
+          depart: document.getElementById("depart").value,
+          arrivee: document.getElementById("arrivee").value,
+          passengers: document.getElementById("passengers").value,
+          Prix_Transport: document.getElementById("Prix_Transport").value,
+        };
+
+        let reservations =
+          JSON.parse(localStorage.getItem("reservations")) || [];
+        reservations.push(formData);
+        localStorage.setItem("reservations", JSON.stringify(reservations));
+        alert("Données enregistrées dans Mes Reservations.");
+      }
+
+      function loadFormData() {
+        const savedData = JSON.parse(localStorage.getItem("reservationData"));
+        if (savedData) {
+          document.getElementById("email").value = savedData.email;
+          document.getElementById("phone").value = savedData.phone;
+          document.getElementById("nip").value = savedData.nip;
+          document.querySelector(
+            `input[name="voyage"][value="${savedData.voyage}"]`
+          ).checked = true;
+          document.querySelector(
+            `input[name="comfort"][value="${savedData.comfort}"]`
+          ).checked = true;
+          document.getElementById("aller-le").value = savedData.allerLe;
+          document.getElementById("aller-time").value = savedData.allerTime;
+          document.getElementById("retour-le").value = savedData.retourLe;
+          document.getElementById("retour-time").value = savedData.retourTime;
+          document.getElementById("depart").value = savedData.depart;
+          document.getElementById("arrivee").value = savedData.arrivee;
+          document.getElementById("passengers").value = savedData.passengers;
+          document.getElementById("Prix_Transport").value =
+            savedData.Prix_Transport;
+          toggleRetour(savedData.voyage === "aller-retour");
+        }
+      }
+
+      window.addEventListener("load", loadFormData);
+    </script>
+  </body>
+</html>

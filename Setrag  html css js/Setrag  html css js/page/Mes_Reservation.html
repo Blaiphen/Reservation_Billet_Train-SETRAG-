@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mon Historique de Réservations</title>
+    <link rel="shortcut icon" href="../image/setrag-logo.png" />
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #e0f7fa; /* Bleu léger */
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        color: #00695c;
+      }
+
+      .header {
+        background-color: white;
+        color: rgb(22, 22, 22);
+        width: 100%;
+        padding: 10px 0; /* Réduit la hauteur du header */
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        font-size: 2em; /* Diminue la taille du texte */
+        margin: 0;
+      }
+
+      .header img {
+        width: 60px; /* Taille modérée du logo */
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+
+      .container {
+        width: 190%;
+        max-width: 700px;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+        margin-bottom: 100px;
+      }
+
+      h2 {
+        color: #00695c;
+        text-align: center;
+        font-size: 1.8em;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #00897b;
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      .Réserver_Maintenant-item {
+        border: 1px solid #e0f7fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        background-color: #f9f9f9;
+      }
+
+      .Réserver_Maintenant-item h3 {
+        margin: 0;
+        font-size: 1.4em;
+        color: #00897b;
+      }
+
+      .button-group {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 15px 25px;
+        background-color: #00897b;
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-size: 1.2em;
+        transition: 0.3s;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        color: #4481eb;
+        border-color: #4481eb;
+        cursor: pointer;
+      }
+
+      footer {
+        width: 100%;
+        background-color: #222;
+        padding: 10px 0;
+        font-size: 14px;
+        text-align: center;
+        color: #fff;
+        position: absolute;
+        bottom: 0;
+      }
+
+      footer p span {
+        color: #29d9d5;
+      }
+
+      /* Ajuste la hauteur pour positionner le footer au bas de la page */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="../image/setrag-logo.png" alt="Logo" />
+      <h1>Mes Réservations</h1>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="container">
+        <h2>Réservations Enregistrées</h2>
+        <div id="Réserver_Maintenant-list"></div>
+        <div class="button-group">
+          <a href="./Page_Principale.html" class="button">Accueil</a>
+          <button onclick="deleteReservation()" class="button">Effacer</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function displayReservations() {
+        const reservations =
+          JSON.parse(localStorage.getItem("reservations")) || [];
+        const reservationList = document.getElementById(
+          "Réserver_Maintenant-list"
+        );
+
+        if (reservations.length === 0) {
+          reservationList.innerHTML = "<p>Aucune Réservation Enregistrée.</p>";
+          return;
+        }
+
+        reservations.forEach((reservation, index) => {
+          const item = document.createElement("div");
+          item.classList.add("Réserver_Maintenant-item");
+          item.setAttribute("data-index", index);
+
+          item.innerHTML = `
+            <h3>Réservation #${index + 1}</h3>
+            <p><strong>Email :</strong> ${reservation.email}</p>
+            <p><strong>Numéro de téléphone :</strong> ${reservation.phone}</p>
+            <p><strong>NIP :</strong> ${reservation.nip}</p>
+            <p><strong>Type de voyage :</strong> ${reservation.voyage}</p>
+            <p><strong>Confort :</strong> ${reservation.comfort}</p>
+            <p><strong>Aller le :</strong> ${reservation.allerLe}</p>
+            <p><strong>Heure de départ :</strong> ${reservation.allerTime}</p>
+            <p><strong>Retour le :</strong> ${reservation.retourLe}</p>
+            <p><strong>Heure de retour :</strong> ${reservation.retourTime}</p>
+            <p><strong>Départ :</strong> ${reservation.depart}</p>
+            <p><strong>Arrivée :</strong> ${reservation.arrivee}</p>
+            <p><strong>Nombre de passagers :</strong> ${
+              reservation.passengers
+            }</p>
+            <p><strong>Prix_Transport :</strong> ${
+              reservation.Prix_Transport
+            }</p>
+          `;
+
+          reservationList.appendChild(item);
+        });
+      }
+
+      function deleteReservation() {
+        const index = prompt(
+          "Entrez le numéro de la réservation à supprimer (1, 2, etc.):"
+        );
+        const reservations =
+          JSON.parse(localStorage.getItem("reservations")) || [];
+
+        if (
+          index &&
+          !isNaN(index) &&
+          index > 0 &&
+          index <= reservations.length
+        ) {
+          reservations.splice(index - 1, 1);
+          localStorage.setItem("reservations", JSON.stringify(reservations));
+          location.reload();
+        } else {
+          alert("Numéro de réservation invalide.");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", displayReservations);
+    </script>
+  </body>
+</html>

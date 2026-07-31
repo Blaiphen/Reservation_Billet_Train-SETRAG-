@@ -1,0 +1,139 @@
+/* Positionnement du footer en bas */
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background et container */
+body {
+    background-image: url('../image/train.jpg'); /* Remplacez 'train.jpg' par le chemin de votre image */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 500px; /* Réduit la largeur maximale */
+    max-height: 600px; /* Limite la hauteur maximale */
+    margin: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    overflow-y: auto; /* Ajoute un défilement si le contenu dépasse la hauteur */
+}
+
+/* Footer en bas */
+footer {
+    width: 100%;
+    background-color: #222;
+    padding: 10px 0;
+    font-size: 14px;
+    text-align: center;
+    margin-top: auto;
+}
+footer p {
+    color: #fff;
+}
+footer p span {
+    color: #29d9d5;
+}
+
+/* Styles divers */
+h1 {
+    text-align: center;
+    font-size: 24px;
+    color: #2e86de;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.1em;
+    box-sizing: border-box;
+    margin-top: 5px;
+    border: none;
+    border-radius: 30px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-buttons button {
+    padding: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.cancel-btn {
+    background-color: #f44336;
+    color: #fff;
+    border: none;
+}
+
+.reserve-btn {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+}
+
+/* Media query pour mobile */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    label {
+        font-size: 0.9em;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .reserve-btn, .cancel-btn {
+        font-size: 1em;
+        padding: 10px;
+    }
+}
